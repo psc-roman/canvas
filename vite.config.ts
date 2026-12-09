@@ -4,6 +4,7 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/canvas/",
   fmt: {},
   lint: {
     plugins: ["react", "typescript", "oxc"],
