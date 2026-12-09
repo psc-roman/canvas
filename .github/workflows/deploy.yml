@@ -24,12 +24,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Vite+ and install dependencies
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.6
+
+      - name: Set up Vite+
         uses: voidzero-dev/setup-vp@v1.22.0
         with:
           node-version: 'lts'
-          cache: true
-          run-install: true
+          cache: false
+          run-install: false
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
       - name: Build
         run: vp run build
